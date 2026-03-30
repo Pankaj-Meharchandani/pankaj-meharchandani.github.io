@@ -301,8 +301,7 @@ article.active {
 \*-----------------------------------*/
 
 main {
-  margin: 15px 12px;
-  margin-bottom: 75px;
+  margin: 100px 12px 15px;
   min-width: 259px;
 }
 
@@ -456,15 +455,16 @@ main {
 
 .navbar {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  top: 15px;
+  bottom: auto;
+  left: 15px;
+  width: calc(100% - 30px);
   background: hsla(240, 1%, 17%, 0.75);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--jet);
-  border-radius: 12px 12px 0 0;
-  box-shadow: var(--shadow-2);
-  z-index: 5;
+  backdrop-filter: blur(15px);
+  border: 1px solid hsla(45, 100%, 72%, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px hsla(0, 0%, 0%, 0.4);
+  z-index: 10;
 }
 
 .navbar-list {
@@ -479,11 +479,14 @@ main {
   color: var(--light-gray);
   font-size: var(--fs-8);
   padding: 20px 7px;
-  transition: color var(--transition-1);
+  transition: color var(--transition-1), transform var(--transition-1);
 }
 
 .navbar-link:hover,
-.navbar-link:focus { color: var(--light-gray-70); }
+.navbar-link:focus {
+  color: var(--light-gray-70);
+  transform: scale(1.05);
+}
 
 .navbar-link.active { color: var(--orange-yellow-crayola); }
 
@@ -951,7 +954,23 @@ main {
   100% { transform: scale(1); }
 }
 
-.project-item > a { width: 100%; }
+.project-item > a {
+  width: 100%;
+  display: block;
+  transition: transform var(--transition-1);
+}
+
+.project-item:hover > a {
+  transform: translateY(-8px);
+}
+
+.project-img {
+  transition: box-shadow var(--transition-1);
+}
+
+.project-item:hover .project-img {
+  box-shadow: 0 16px 30px hsla(45, 100%, 72%, 0.15);
+}
 
 .project-img {
   position: relative;
@@ -1318,8 +1337,8 @@ textarea.form-input::-webkit-resizer { display: none; }
    */
 
   main {
-    margin-top: 60px;
-    margin-bottom: 100px;
+    margin-top: 120px;
+    margin-bottom: 40px;
   }
 
 
@@ -1373,7 +1392,7 @@ textarea.form-input::-webkit-resizer { display: none; }
    * #NAVBAR
    */
 
-  .navbar { border-radius: 20px 20px 0 0; }
+  .navbar { border-radius: 20px; }
 
   .navbar-list { gap: 20px; }
 
@@ -1879,4 +1898,132 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .timeline-text { max-width: 700px; }
 
+}
+
+
+/*-----------------------------------*\
+  #PROJECT GALLERY
+\*-----------------------------------*/
+
+.project-gallery {
+  margin-bottom: 30px;
+}
+
+.gallery-main {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-2);
+  margin-bottom: 15px;
+  background: var(--jet);
+}
+
+.gallery-main img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+
+.thumbnail-strip {
+  display: flex;
+  justify-content: flex-start;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+.thumbnail-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.thumb-btn {
+  flex-shrink: 0;
+  width: 100px;
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: var(--transition-1);
+  box-shadow: var(--shadow-1);
+  background: var(--jet);
+}
+
+.thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+  transition: opacity var(--transition-1);
+}
+
+.thumb-btn:hover img {
+  opacity: 1;
+}
+
+.thumb-btn.active {
+  border-color: var(--orange-yellow-crayola);
+}
+
+.thumb-btn.active img {
+  opacity: 1;
+}
+
+
+/*-----------------------------------*\
+  #PROCESS STEPS
+\*-----------------------------------*/
+
+.step-card {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: var(--border-gradient-onyx);
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-2);
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+
+.step-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.step-card-text {
+  flex: 1 1 300px;
+}
+
+.step-card-img {
+  flex: 1 1 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--jet);
+  background: var(--eerie-black-1);
+}
+
+.step-card-img img {
+  width: 100%;
+  height: auto;
+  min-height: 200px;
+  object-fit: cover;
+  opacity: 0.8;
+  transition: opacity var(--transition-1), transform var(--transition-2);
+}
+
+.step-card:hover .step-card-img img {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.step-reverse {
+  flex-direction: row-reverse;
 }

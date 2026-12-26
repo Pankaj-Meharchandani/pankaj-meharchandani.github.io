@@ -797,7 +797,14 @@ a.client-card:focus-visible {
 
 .client-card--light-on-hover:hover,
 .client-card--light-on-hover:focus-visible {
-  background: hsl(0, 0%, 98%);
+  background: hsla(0, 0%, 100%, 0.04);
+}
+
+.client-card--murena:hover img,
+.client-card--murena:focus-visible img,
+.client-card--eos:hover img,
+.client-card--eos:focus-visible img {
+  filter: grayscale(1) brightness(0) invert(1);
 }
 
 .client-logo-lockup {
@@ -821,7 +828,7 @@ a.client-card:focus-visible {
 
 .client-card--light-on-hover:hover .client-logo-label,
 .client-card--light-on-hover:focus-visible .client-logo-label {
-  color: hsl(0, 0%, 15%);
+  color: var(--white-2);
 }
 
 

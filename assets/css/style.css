@@ -2951,3 +2951,13 @@ article {
   margin: 0 10px;
   line-height: 1.3;
 }
+
+/* Preserve the logo's hand-drawn texture while making it legible on dark surfaces. */
+.scripted-reality-logo {
+  filter: grayscale(1) brightness(1.75) contrast(1.1);
+}
+
+.client-card:hover .scripted-reality-logo,
+.client-card:focus-visible .scripted-reality-logo {
+  filter: grayscale(1) brightness(1.75) contrast(1.1);
+}

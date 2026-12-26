@@ -48,6 +48,7 @@ class ProjectPage {
 
   makeImage(source, className = '') {
     const node = this.element('img', className);
+    if (source.className) node.classList.add(source.className);
     node.src = source.src;
     node.alt = source.alt || this.project.title;
     node.loading = 'lazy';

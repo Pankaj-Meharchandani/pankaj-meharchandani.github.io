@@ -796,11 +796,8 @@ main {
 }
 
 .client-card--greenkwh img {
-  width: 100%;
   max-width: 100%;
-  height: 70px;
-  max-height: none;
-  filter: none;
+  max-height: 68px;
 }
 
 .client-card--proud-bags img {

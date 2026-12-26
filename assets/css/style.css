@@ -1079,7 +1079,7 @@ main {
   display: grid;
   grid-template-columns: 1fr;
   gap: 30px;
-  margin-bottom: 10px;
+  margin-bottom: 34px;
 }
 
 .project-item { display: none; }

@@ -1079,7 +1079,7 @@ main {
   display: grid;
   grid-template-columns: 1fr;
   gap: 30px;
-  margin-bottom: 34px;
+  margin-bottom: 10px;
 }
 
 .project-item { display: none; }
@@ -2919,6 +2919,7 @@ article {
   align-content: start;
   gap: 8px;
   height: 100%;
+  padding-bottom: 8px;
 }
 
 .project-list .project-img {

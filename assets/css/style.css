@@ -804,6 +804,22 @@ main {
   line-height: 1.6;
 }
 
+.company-link {
+  width: fit-content;
+  color: var(--vegas-gold);
+  font-weight: var(--fw-500);
+  line-height: 1.6;
+  text-decoration: underline;
+  text-decoration-color: hsla(45, 54%, 58%, 0.35);
+  text-underline-offset: 3px;
+  transition: color var(--transition-1), text-decoration-color var(--transition-1);
+}
+
+.company-link:hover {
+  color: var(--orange-yellow-crayola);
+  text-decoration-color: currentColor;
+}
+
 .timeline-item:not(:last-child)::before {
   content: "";
   position: absolute;

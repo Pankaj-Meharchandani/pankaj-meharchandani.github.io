@@ -2911,3 +2911,42 @@ article {
   .project-carousel__control--previous { left: 10px; }
   .project-carousel__control--next { right: 10px; }
 }
+
+/* Keep portfolio cards aligned even when their images and titles vary. */
+.project-list .project-item > a {
+  display: grid;
+  grid-template-rows: auto calc(2 * 1.3em) auto;
+  align-content: start;
+  gap: 8px;
+  height: 100%;
+}
+
+.project-list .project-img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  margin-bottom: 0;
+  background: #000;
+}
+
+.project-list .project-img img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.project-list .project-img--contain img {
+  object-fit: contain;
+}
+
+.project-list .project-title {
+  display: -webkit-box;
+  min-height: calc(2 * 1.3em);
+  margin: 0 10px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.project-list .project-category {
+  margin: 0 10px;
+  line-height: 1.3;
+}

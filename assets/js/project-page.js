@@ -101,7 +101,9 @@ class ProjectPage {
     this.renderers = {
       intro: this.renderIntro.bind(this), text: this.renderText.bind(this), gallery: this.renderGallery.bind(this),
       steps: this.renderSteps.bind(this), bento: this.renderBento.bind(this), stats: this.renderStats.bind(this),
-      list: this.renderList.bind(this), links: this.renderLinks.bind(this)
+      list: this.renderList.bind(this), comparison: this.renderComparison.bind(this), imageCaption: this.renderImageCaption.bind(this),
+      testimonial: this.renderTestimonial.bind(this), video: this.renderVideo.bind(this), timeline: this.renderTimeline.bind(this),
+      faq: this.renderFaq.bind(this), table: this.renderTable.bind(this), outcomes: this.renderOutcomes.bind(this), links: this.renderLinks.bind(this)
     };
   }
 
@@ -234,6 +236,111 @@ class ProjectPage {
     const list = this.element('ul', 'project-list-content');
     (section.items || []).forEach((item) => list.append(this.element('li', '', item)));
     wrapper.append(list);
+    return wrapper;
+  }
+
+  renderComparison(section) {
+    const wrapper = this.section(section, 'project-section--comparison');
+    const grid = this.element('div', 'project-comparison');
+    (section.items || []).forEach((item) => {
+      const card = this.element('figure', 'project-comparison__item');
+      card.append(this.makeImage(item.image));
+      const caption = this.element('figcaption', 'project-comparison__caption');
+      caption.append(this.element('strong', '', item.label), this.element('span', '', item.caption));
+      card.append(caption); grid.append(card);
+    });
+    wrapper.append(grid);
+    return wrapper;
+  }
+
+  renderImageCaption(section) {
+    const wrapper = this.section(section, 'project-section--image-caption');
+    const figure = this.element('figure', 'project-image-caption');
+    figure.append(this.makeImage(section.image));
+    figure.append(this.element('figcaption', '', section.caption));
+    wrapper.append(figure);
+    return wrapper;
+  }
+
+  renderTestimonial(section) {
+    const wrapper = this.section(section, 'project-section--testimonial');
+    const quote = this.element('blockquote', 'project-testimonial');
+    quote.append(this.element('p', '', `“${section.quote}”`));
+    const attribution = this.element('footer', 'project-testimonial__attribution');
+    attribution.append(this.element('strong', '', section.name));
+    if (section.role) attribution.append(this.element('span', '', section.role));
+    quote.append(attribution); wrapper.append(quote);
+    return wrapper;
+  }
+
+  renderVideo(section) {
+    const wrapper = this.section(section, 'project-section--video');
+    const frame = this.element('div', 'project-video');
+    if (section.embed) {
+      const iframe = this.element('iframe');
+      iframe.src = section.embed; iframe.title = section.title || `${this.project.title} video`;
+      iframe.loading = 'lazy'; iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true; frame.append(iframe);
+    } else {
+      const video = this.element('video');
+      video.controls = Boolean(section.src); video.preload = 'metadata';
+      if (section.poster) video.poster = section.poster.src;
+      if (section.src) { const source = this.element('source'); source.src = section.src; source.type = section.mimeType || 'video/mp4'; video.append(source); }
+      frame.append(video);
+      if (!section.src) frame.append(this.element('p', 'project-video__placeholder', 'Video link pending'));
+    }
+    wrapper.append(frame);
+    if (section.caption) wrapper.append(this.element('p', 'project-video__caption', section.caption));
+    return wrapper;
+  }
+
+  renderTimeline(section) {
+    const wrapper = this.section(section, 'project-section--timeline');
+    const list = this.element('ol', 'project-timeline');
+    (section.items || []).forEach((item) => {
+      const entry = this.element('li', 'project-timeline__item');
+      entry.append(this.element('span', 'project-timeline__label', item.label), this.element('h4', 'h4', item.title), this.element('p', '', item.text));
+      list.append(entry);
+    });
+    wrapper.append(list);
+    return wrapper;
+  }
+
+  renderFaq(section) {
+    const wrapper = this.section(section, 'project-section--faq');
+    const list = this.element('div', 'project-faq');
+    (section.items || []).forEach((item, index) => {
+      const details = this.element('details', 'project-faq__item');
+      if (index === 0) details.open = true;
+      details.append(this.element('summary', '', item.question), this.element('p', '', item.answer));
+      list.append(details);
+    });
+    wrapper.append(list);
+    return wrapper;
+  }
+
+  renderTable(section) {
+    const wrapper = this.section(section, 'project-section--table');
+    const overflow = this.element('div', 'project-table-wrap');
+    const table = this.element('table', 'project-table');
+    const header = this.element('thead'); const headerRow = this.element('tr');
+    (section.columns || []).forEach((column) => headerRow.append(this.element('th', '', column)));
+    header.append(headerRow);
+    const body = this.element('tbody');
+    (section.rows || []).forEach((row) => { const tableRow = this.element('tr'); row.forEach((cell) => tableRow.append(this.element('td', '', cell))); body.append(tableRow); });
+    table.append(header, body); overflow.append(table); wrapper.append(overflow);
+    return wrapper;
+  }
+
+  renderOutcomes(section) {
+    const wrapper = this.section(section, 'project-section--outcomes');
+    if (section.summary) wrapper.append(this.element('p', 'project-outcomes__summary', section.summary));
+    const grid = this.element('div', 'project-outcomes');
+    (section.items || []).forEach((item) => {
+      const card = this.element('article', 'project-outcomes__item');
+      card.append(this.element('strong', '', item.value), this.element('h4', 'h4', item.label), this.element('p', '', item.detail)); grid.append(card);
+    });
+    wrapper.append(grid);
     return wrapper;
   }
 

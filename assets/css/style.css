@@ -153,7 +153,10 @@ input, textarea {
 
 :focus { outline-color: var(--orange-yellow-crayola); }
 
-html { font-family: var(--ff-poppins); }
+html { 
+  font-family: var(--ff-poppins);
+  scroll-behavior: smooth;
+}
 
 body { background: var(--smoky-black); }
 
@@ -213,6 +216,12 @@ article { display: none; }
 article.active {
   display: block;
   animation: fade 0.5s ease backwards;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
 }
 
 @keyframes fade {
@@ -1319,6 +1328,7 @@ main {
   align-items: flex-start;
   gap: 30px;
   margin-bottom: 20px;
+  padding: 0 30px;
 }
 
 .project-header-content {
@@ -1354,10 +1364,12 @@ main {
   line-height: 1.8;
   margin-bottom: 20px;
   max-width: 800px;
+  padding: 0 30px;
 }
 
 .project-section {
   margin-bottom: 40px;
+  padding: 0 30px;
 }
 
 .project-section__title {

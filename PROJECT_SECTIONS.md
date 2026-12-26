@@ -1,15 +1,20 @@
 # Project page sections
 
-Every project in `assets/js/project-page.js` has a `sections` array. Add only the sections needed for that case study, in the order they should appear.
+Every project has its own file in `assets/projects/`. The shared `project.html` page automatically loads the file that matches its URL: `project.html?project=stickl3r` loads `assets/projects/stickl3r.js`.
+
+To create or edit a case study, change only that project's file. Add the sections it needs, in the order they should appear.
 
 ```js
-sections: [
+window.projectData = {
+  title: 'Example project',
+  sections: [
   { type: 'intro', text: 'Short project summary.' },
-  { type: 'gallery', title: 'Screens', mode: 'carousel', images: [image('./assets/images/example.png', 'Example screen')] },
-  { type: 'steps', title: 'Process', items: [{ title: 'Research', text: '…', image: image('./assets/images/example.png', 'Research') }] },
+  { type: 'gallery', title: 'Screens', mode: 'carousel', images: [{ src: './assets/images/example.png', alt: 'Example screen' }] },
+  { type: 'steps', title: 'Process', items: [{ title: 'Research', text: '…', image: { src: './assets/images/example.png', alt: 'Research' } }] },
   { type: 'bento', title: 'Highlights', items: [{ title: 'Outcome', text: '…', icon: 'sparkles-outline' }] },
   { type: 'links', items: [{ label: 'Visit site', href: 'https://example.com', external: true, icon: 'open-outline' }] }
-]
+  ]
+};
 ```
 
 Available section types:

@@ -771,8 +771,8 @@ main {
   transition: transform var(--transition-1), box-shadow var(--transition-1), border-color var(--transition-1), background var(--transition-1);
 }
 
-a.client-card:hover,
-a.client-card:focus-visible {
+.client-card:hover,
+.client-card:focus-visible {
   border-color: hsla(0, 0%, 100%, 0.16);
   background: hsla(0, 0%, 100%, 0.04);
   box-shadow: 0 8px 20px hsla(0, 0%, 0%, 0.16);
@@ -800,11 +800,36 @@ a.client-card:focus-visible {
   background: hsla(0, 0%, 100%, 0.04);
 }
 
-.client-card--murena:hover img,
-.client-card--murena:focus-visible img,
-.client-card--eos:hover img,
-.client-card--eos:focus-visible img {
+.client-card--murena:hover .client-logo-murena-base,
+.client-card--murena:focus-visible .client-logo-murena-base {
   filter: grayscale(1) brightness(0) invert(1);
+}
+
+.client-logo-murena {
+  position: relative;
+  display: block;
+  width: min(100%, 166px);
+  height: 38px;
+}
+
+.client-logo-murena img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+.client-logo-murena-accent {
+  clip-path: inset(0 30% 0 53%);
+  opacity: 0;
+}
+
+.client-card--murena:hover .client-logo-murena-accent,
+.client-card--murena:focus-visible .client-logo-murena-accent {
+  opacity: 1;
+  filter: none;
 }
 
 .client-logo-lockup {

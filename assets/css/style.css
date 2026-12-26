@@ -800,6 +800,12 @@ main {
   max-height: 68px;
 }
 
+.client-card--greenkwh:hover img,
+.client-card--greenkwh:focus-visible img {
+  filter: none;
+  opacity: 1;
+}
+
 .client-card--proud-bags img {
   width: auto;
   max-width: 100%;
